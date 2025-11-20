@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Laptop", "price": 45000, "image": "/images/laptop.jpg" },
+  { "id": 2, "name": "Headphones", "price": 2000, "image": "/images/headphones.jpg" },
+  { "id": 3, "name": "Smartwatch", "price": 3999, "image": "/images/watch.jpg" }
+]
