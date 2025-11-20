@@ -1,11 +1,12 @@
-import express from "express";
-import fs from "fs";
+const express = require("express");
+const fs = require("fs");
+const path = require("path");
 
 const router = express.Router();
 
 router.get("/", (req, res) => {
-    const data = JSON.parse(fs.readFileSync("./data/products.json"));
+    const data = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/products.json")));
     res.json(data);
 });
 
-export default router;
+module.exports = router;

@@ -1,4 +1,4 @@
-import express from "express";
+const express = require("express");
 
 const router = express.Router();
 
@@ -9,4 +9,4 @@ router.post("/", (req, res) => {
     res.json({ message: "Order placed successfully!", order });
 });
 
-export default router;
+module.exports = router;

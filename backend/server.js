@@ -1,13 +1,19 @@
-import express from "express";
-import cors from "cors";
-import productsRoute from "./routes/products.js";
-import ordersRoute from "./routes/orders.js";
+const express = require("express");
+const cors = require("cors");
+const productRouter = require("./routes/product");
+const ordersRouter = require("./routes/orders");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use("/products", productsRoute);
-app.use("/orders", ordersRoute);
+app.get("/", (req, res) => {
+  res.send("Backend is running...");
+});
 
-app.listen(5000, () => console.log("Backend running on http://localhost:5000"));
+app.use("/products", productRouter);
+app.use("/orders", ordersRouter);
+
+app.listen(5000, () => {
+  console.log("Backend running on http://localhost:5000");
+});
